@@ -266,6 +266,7 @@
       border-bottom: 1px solid var(--border-light);
     }
     .hero-mobile-photo { display: none; }
+    .hero-mobile-image { display: none; }
     .hero-watercolor { display: none; }
     .hero-watercolor {
       position: absolute;
@@ -1014,17 +1015,21 @@
       .mobile-toggle { display: inline-flex; }
       .nav-inner { grid-template-columns: auto 1fr auto; }
       .hero {
-        background: linear-gradient(180deg, #FFFDFC 0%, #FAF4EF 62%, #F1E4DC 100%);
-        min-height: 640px;
+        width: 100%;
+        min-height: 0;
+        background: #FAF7F2;
       }
       .hero-inner {
         position: relative;
-        display: block;
+        display: flex;
+        flex-direction: column;
         width: 100%;
-        min-height: 640px;
-        height: 640px;
+        max-width: none;
+        min-height: 0;
+        height: auto;
         text-align: center;
       }
+      .hero .hero-inner { width: 100%; max-width: none; }
       .trust-bar {
         margin-top: 0;
         border-top: 0;
@@ -1032,10 +1037,11 @@
       .hero-copy {
         position: relative;
         z-index: 20;
-        max-width: 620px;
         width: 100%;
-        padding: 42px 16px 0;
-        margin: 0 auto;
+        max-width: none;
+        padding: 32px 16px 16px;
+        margin: 0;
+        background: #FAF7F2;
       }
       .hero-title {
         font-size: clamp(40px, 11vw, 48px);
@@ -1043,7 +1049,7 @@
         margin-bottom: 12px;
       }
       .hero-desc {
-        max-width: 520px;
+        max-width: 430px;
         margin: 0 auto 18px;
         line-height: 1.65;
       }
@@ -1062,29 +1068,33 @@
         border-radius: 8px;
       }
       .hero-actions .btn-outline {
-        background: rgba(255,255,255,.80);
-        backdrop-filter: blur(8px);
+        background: #FFFFFF;
+        border-color: #CBB9B0;
+      }
+      .hero-mobile-image {
+        display: block;
+        position: relative;
+        width: 100%;
+        height: 380px;
+        overflow: hidden;
+        background: #F4EDE6;
       }
       .hero-mobile-photo {
-        position: absolute;
-        inset: 0;
-        z-index: 0;
         display: block;
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: 78% bottom;
+        object-position: 78% top;
       }
       .hero-mobile-overlay {
         position: absolute;
-        inset: 0;
-        z-index: 10;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 56px;
+        z-index: 2;
         pointer-events: none;
-        background: linear-gradient(to bottom,
-          rgba(250,247,242,1) 0%,
-          rgba(250,247,242,.96) 18%,
-          rgba(250,247,242,.90) 45%,
-          rgba(250,247,242,0) 78%);
+        background: linear-gradient(to bottom, #FAF7F2 0%, rgba(250,247,242,0) 100%);
       }
       .hero-visual { display: none; }
       .trust-grid { gap: 18px; }
@@ -1105,11 +1115,9 @@
       .mobile-menu { position: absolute; left: 0; right: 0; padding: 10px 14px 14px; box-shadow: 0 12px 24px rgba(61,50,46,.08); }
       .mobile-menu.open { display: grid; grid-template-columns: 1fr 1fr; }
       .mobile-menu .nav-link { min-height: 42px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-light); border-radius: 6px; }
-      .hero { min-height: 640px; }
-      .hero-inner { min-height: 640px; height: 640px; }
-      .hero-copy { max-width: 390px; padding: 40px 16px 0; }
-      .hero-title { font-size: 44px; line-height: 1.02; }
-      .hero-desc { max-width: 330px; font-size: 12.5px; line-height: 1.55; margin-bottom: 18px; }
+      .hero-copy { max-width: none; padding: 32px 16px 16px; }
+      .hero-title { font-size: 42px; line-height: 1.02; }
+      .hero-desc { max-width: 330px; font-size: 12.5px; line-height: 1.55; margin-bottom: 16px; }
       .hero-actions { max-width: 350px; gap: 12px; }
       .hero-actions .btn { min-height: 48px; font-size: 10.5px; }
       .custom-banner-image { height: 300px; }
@@ -1234,12 +1242,6 @@
       </svg>
 
       <div class="container hero-inner">
-        <img
-          class="hero-mobile-photo"
-          src="Gemini_Generated_Image_ad87d3e1196dbf43.jpeg"
-          alt="Floristería Vanesa con arreglos florales"
-        />
-        <div class="hero-mobile-overlay" aria-hidden="true"></div>
         <div class="hero-copy">
           <h1 class="hero-title">El arte de<br />expresar amor</h1>
           <p class="hero-desc">
@@ -1252,6 +1254,14 @@
               Pedir por WhatsApp
             </a>
           </div>
+        </div>
+        <div class="hero-mobile-image">
+          <img
+            class="hero-mobile-photo"
+            src="Gemini_Generated_Image_ad87d3e1196dbf43.jpeg"
+            alt="Floristería Vanesa con arreglos florales"
+          />
+          <div class="hero-mobile-overlay" aria-hidden="true"></div>
         </div>
         <!-- Ilustración hero fiel (reemplazable por <img src="assets/hero-sombrerera.jpg">) -->
         <div class="hero-visual">
