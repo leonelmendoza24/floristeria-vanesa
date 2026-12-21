@@ -527,7 +527,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 24px;
+      gap: 32px;
       margin: 32px 0 0;
     }
     .step-item {
@@ -535,25 +535,34 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
+      width: 208px;
     }
     .step-icon {
-      width: 48px;
-      height: 48px;
+      width: 96px;
+      height: 96px;
       display: flex;
       align-items: center;
       justify-content: center;
       color: #A67E77;
-      margin-bottom: 8px;
+      margin-bottom: 12px;
+    }
+    .step-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      mix-blend-mode: multiply;
     }
     .step-label {
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 500;
       color: var(--text-dark);
     }
     .step-note {
-      font-size: 10.5px;
+      font-size: 12px;
       color: var(--text-muted);
-      margin-top: 2px;
+      margin-top: 0.5px;
+      opacity: 0.8;
     }
     .step-arrow {
       color: #B4948E;
@@ -1022,10 +1031,23 @@
       .custom-content > .section-subtitle { font-size: 16px; }
       .steps-row {
         flex-direction: row;
-        gap: 48px;
+        align-items: flex-start;
+        gap: 16px;
         margin-top: 40px;
       }
-      .step-arrow { display: inline-block; }
+      .step-item { width: 224px; }
+      .step-icon { width: 112px; height: 112px; }
+      .step-label { font-size: 16px; }
+      .step-note { font-size: 14px; }
+      .step-arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 112px;
+        padding-inline: 8px;
+        margin: 0;
+        color: #D8939E;
+      }
       .hero {
         width: 100%;
         min-height: 540px;
@@ -1791,14 +1813,14 @@
         <div class="steps-row">
           <div class="step-item">
             <div class="step-icon">
-              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 3a3 3 0 0 1 3 3c0 2.5-3 5-3 5s-3-2.5-3-5a3 3 0 0 1 3-3ZM7 8a2.8 2.8 0 0 1 3 3c0 2-3 4-3 4s-3-2-3-4a2.8 2.8 0 0 1 3-3ZM17 8a2.8 2.8 0 0 1 3 3c0 2-3 4-3 4s-3-2-3-4a2.8 2.8 0 0 1 3-3ZM9 14l3 7 3-7"/></svg>
+              <img src="paso-1-flores.png" alt="Elige la base y flores" />
             </div>
             <div class="step-label">1. Elige la base y flores</div>
           </div>
           <div class="step-arrow" aria-hidden="true">→</div>
           <div class="step-item">
             <div class="step-icon">
-              <svg width="38" height="36" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.3"><ellipse cx="9" cy="8" rx="4.5" ry="5.5"/><path d="M9 13.5V21"/><rect x="15" y="12" width="10" height="8" rx="1"/><path d="M14 9h12v3H14zM20 9v11"/></svg>
+              <img src="paso-2-complementos.png" alt="Agrega complementos" />
             </div>
             <div class="step-label">2. Agrega complementos</div>
             <div class="step-note">(Chocolates, Peluches, Globos)</div>
@@ -1806,7 +1828,7 @@
           <div class="step-arrow" aria-hidden="true">→</div>
           <div class="step-item">
             <div class="step-icon">
-              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="4" y="4" width="14" height="16" rx="1.5"/><path d="M7.5 9h7M7.5 13h7M7.5 16.5h4"/><path d="m17 15 4-4 1.5 1.5-4 4-2 .5.5-2Z"/></svg>
+              <img src="paso-3-mensaje.png" alt="Escribe tu mensaje" />
             </div>
             <div class="step-label">3. Escribe tu mensaje</div>
           </div>
