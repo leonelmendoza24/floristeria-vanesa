@@ -478,9 +478,9 @@
       position: relative;
       overflow: hidden;
       width: 100%;
-      min-height: 360px;
+      min-height: 0;
       background: #FAF7F2;
-      border-block: 1px solid #ECD8D5;
+      border-block: 0;
     }
     .custom-banner-image {
       position: absolute;
@@ -490,7 +490,8 @@
       height: 100%;
       object-fit: cover;
       object-position: center;
-      cursor: pointer;
+      cursor: default;
+      pointer-events: none;
       display: block;
     }
     .custom-content {
@@ -1016,15 +1017,15 @@
     /* Responsive */
     @media (min-width: 861px) {
       .custom-banner { min-height: 420px; }
-      .custom-content { padding: 64px 24px; }
-      .custom-content > .section-title { font-size: 48px; }
+      .custom-content { padding: 80px 24px; }
+      .custom-content > .section-title { font-size: 48px; margin-top: 8px; }
       .custom-content > .section-subtitle { font-size: 16px; }
       .steps-row {
         flex-direction: row;
-        gap: 40px;
+        gap: 48px;
         margin-top: 40px;
       }
-      .step-arrow { display: block; }
+      .step-arrow { display: inline-block; }
       .hero {
         width: 100%;
         min-height: 540px;
@@ -1260,9 +1261,6 @@
       .occasion-grid, .values-grid { grid-template-columns: repeat(2, 1fr); }
       .testimonial-grid { grid-template-columns: 1fr; }
       .ig-grid { grid-template-columns: repeat(3, 1fr); }
-      .steps-row { grid-template-columns: 1fr; gap: 12px; }
-      .step-arrow { display: none; }
-      .banner-floral { width: 150px; opacity: 0.45; }
     }
     @media (max-width: 540px) {
       .container { width: min(100% - 28px, var(--container)); }
@@ -1279,7 +1277,7 @@
       .hero-desc { max-width: 330px; font-size: 12.5px; line-height: 1.55; margin-bottom: 16px; }
       .hero-actions { max-width: 350px; gap: 12px; }
       .hero-actions .btn { min-height: 48px; font-size: 10.5px; }
-      .custom-banner { min-height: 560px; }
+      .custom-banner { min-height: 0; }
       .custom-content { padding: 48px 24px 56px; }
       .custom-content > .section-title { font-size: 34px; }
       .custom-content > .section-subtitle { font-size: 13px; }
@@ -1781,15 +1779,14 @@
     <section class="custom-banner" id="personalizar">
       <img
         class="custom-banner-image"
-        src="Gemini_Generated_Image_65627d2df324b8dc.jpeg"
+        src="banner-personalizacion-fondo.jpg"
         alt="Diseña a tu gusto: elige la base y flores, agrega complementos y escribe tu mensaje"
-        onclick="openCustomModal()"
       />
 
       <div class="custom-content">
         <div class="eyebrow">Personalización</div>
         <h2 class="section-title">Diseña a tu Gusto</h2>
-        <p class="section-subtitle">Crea un detalle único y a su medida</p>
+        <p class="section-subtitle">Crea un detalle único y a tu medida</p>
 
         <div class="steps-row">
           <div class="step-item">
@@ -1815,7 +1812,7 @@
           </div>
         </div>
 
-        <button class="btn btn-primary" style="padding: 11px 24px;" onclick="openCustomModal()">Personalizar Arreglo Ahora →</button>
+        <button class="btn btn-primary" onclick="openCustomModal()">Personalizar Arreglo Ahora →</button>
       </div>
     </section>
 
